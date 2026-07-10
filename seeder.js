@@ -1,22 +1,21 @@
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 
-//load environment variables
+// load environment variables
 dotenv.config();
-//import data utils
+// import data utils
 const connectDB = require('./src/config/db');
-//import models
+// import models
 const Category = require('./src/models/Category');
 const Product = require('./src/models/Product');
 
 const seedDatabase = async () => {
     try {
-        //awaite connectDB()
+        //await connectDB()
         await connectDB();
         console.log('Database connected for seeding...');
-
-        // Bullet 2: Strict Cleanup order (Orders -> Products -> Categories)
-        // Safely clear orders collection directly from the DB instance to avoid missing-model crashes
+        // strict cleanup order (orders -> products -> categories)
+        // safely clear orders collection directly from the DB instance to avoid "missing-model" crashes
         await mongoose.connection.db.collection('orders').deleteMany().catch(() => {});
         console.log('Orders cleared.');
         
@@ -89,7 +88,7 @@ const seedDatabase = async () => {
         
     } catch (error) {
         console.error(`Error with data seeding: ${error.message}`);
-        process.exit(1); //exit with dat #failureeee
+        process.exit(1); //exit with #failureeee
     }
 };
 

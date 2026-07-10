@@ -24,7 +24,7 @@ app.use((req, res, next) => {
     next();
 });
 
-// mongoSanitize (threw an error for me in postman without doing "allowdots" and "replacewith")
+// mongoSanitize
 app.use(mongoSanitize());
 
 // routes
