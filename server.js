@@ -8,6 +8,7 @@ const mongoSanitize = require('express-mongo-sanitize');
 const connectDB = require('./src/config/db');
 const categoryRoutes = require('./src/routes/categoryRoutes');
 const cartRoutes = require('./src/routes/cartRoutes');
+const productRoutes = require('./src/routes/productRoutes');
 const errorHandler = require('./src/middleware/errorHandler');
 const AppError = require('./src/utils/AppError');
 const app = express();
@@ -30,6 +31,7 @@ app.use(mongoSanitize());
 // routes
 app.use('/api/v1/categories', categoryRoutes);
 app.use('/api/v1/cart', cartRoutes);
+app.use('/api/v1/products', productRoutes);
 
 // 404 Handler (catch unhandled routes)
 app.use((req, res, next) => {
