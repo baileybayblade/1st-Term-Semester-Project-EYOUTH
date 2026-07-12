@@ -4,10 +4,10 @@ const dotenv = require('dotenv');
 // load environment variables
 dotenv.config();
 // import data utils
-const connectDB = require('./config/db');
+const connectDB = require('../config/db');
 // import models
-const Category = require('./models/Category');
-const Product = require('./models/Product');
+const Category = require('../models/Category');
+const Product = require('../models/Product');
 
 const seedDatabase = async () => {
     try {
