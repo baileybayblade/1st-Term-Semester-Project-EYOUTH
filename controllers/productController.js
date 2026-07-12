@@ -1,62 +1,119 @@
 const Product = require('../models/product.model');
+const Category = require('../models/category.model');
+const asyncHandler = require('../utils/asyncHandler');
+const AppError = require('../utils/AppError');
 
-// @desc    get all products (with advanced filtering, sorting, pagination)
-// @route   GET /api/v1/products
-exports.getProducts = async (req, res, next) => {
-    try {
-        // 1. copy query parameters to isolate filters
-        const queryObj = { ...req.query };
-        const excludeFields = ['page', 'sort', 'limit', 'fields'];
-        excludeFields.forEach(el => delete queryObj[el]);
+// GET /api/products (w/ dynamic filtering)
+exports.getProducts = asyncHandler(async (req, res, next) => {
+    const queryObj = {};
 
-        // 2. build the initial database query find operation
-        let query = Product.find(queryObj);
-
-        // 3. Sorting logic (such as "?sort=-price")
-        if (req.query.sort) {
-            const sortBy = req.query.sort.split(',').join(' ');
-            query = query.sort(sortBy);
-        } else {
-            query = query.sort('-createdAt'); // default to newest items
-        }
-
-        // 4. pagination logic (such as "?page=1&limit=2")
-        const page = parseInt(req.query.page, 10) || 1;
-        const limit = parseInt(req.query.limit, 10) || 10;
-        const skip = (page - 1) * limit;
-
-        query = query.skip(skip).limit(limit);
-
-        // execute the final database query
-        const products = await query;
-
-        res.status(200).json({
-            status: 'success',
-            results: products.length,
-            data: products
-        });
-    } catch (error) {
-        next(error);
+    // filter by category ID
+    if (req.query.category) {
+        queryObj.category = req.query.category;
     }
-};
 
-// @desc    get single product details
-// @route   GET /api/v1/products/:id
-exports.getProduct = async (req, res, next) => {
-    try {
-        const product = await Product.findById(req.params.id);
-        
-        if (!product) {
-            const error = new Error('Product not found');
-            error.statusCode = 404;
-            throw error;
-        }
-
-        res.status(200).json({
-            status: 'success',
-            data: product
-        });
-    } catch (error) {
-        next(error);
+    // filter by stock status (convert string "true"/"false" to actual boolean)
+    if (req.query.inStock) {
+        queryObj.inStock = req.query.inStock === 'true';
     }
-};
+
+    // filter by price range (min/max or both)
+    if (req.query.minPrice || req.query.maxPrice) {
+        queryObj.price = {};
+        if (req.query.minPrice) queryObj.price.$gte = Number(req.query.minPrice);
+        if (req.query.maxPrice) queryObj.price.$lte = Number(req.query.maxPrice);
+    }
+
+    // filter by search term (regex matching name *or* description case-insensitively)
+    if (req.query.search) {
+        queryObj.$or = [
+            { name: { $regex: req.query.search, $options: 'i' } },
+            { description: { $regex: req.query.search, $options: 'i' } }
+        ];
+    }
+
+    // execute query
+    const products = await Product.find(queryObj);
+
+    res.status(200).json({
+        status: 'success',
+        message: 'Products retrieved successfully',
+        data: products
+    });
+});
+
+// GET /api/products/:id
+exports.getProduct = asyncHandler(async (req, res, next) => {
+    const product = await Product.findById(req.params.id).populate('category', 'name description');
+
+    if (!product) {
+        return next(new AppError('No product found with that ID', 404));
+    }
+
+    res.status(200).json({
+        status: 'success',
+        message: 'Product retrieved successfully',
+        data: product
+    });
+});
+
+// POST /api/products
+exports.createProduct = asyncHandler(async (req, res, next) => {
+    const { category } = req.body;
+    // check if the category ID actually exists in the DB first
+    const categoryExists = await Category.findById(category);
+    if (!categoryExists) {
+        return next(new AppError('Cannot create product: The provided Category ID does not exist', 404));
+    }
+
+    const newProduct = await Product.create(req.body);
+
+    res.status(201).json({
+        status: 'success',
+        message: 'Product created successfully',
+        data: newProduct
+    });
+});
+
+// PATCH /api/products/:id
+exports.updateProduct = asyncHandler(async (req, res, next) => {
+    // if they are updating the category, validate it exists first too!
+    if (req.body.category) {
+        const categoryExists = await Category.findById(req.body.category);
+        if (!categoryExists) {
+            return next(new AppError('Cannot update product: The provided Category ID does not exist', 404));
+        }
+    }
+
+    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+        new: true,
+        runValidators: true
+    });
+
+    if (!product) {
+        return next(new AppError('No product found with that ID', 404));
+    }
+
+    res.status(200).json({
+        status: 'success',
+        message: 'Product updated successfully',
+        data: product
+    });
+});
+
+// DELETE /api/products/:id
+exports.deleteProduct = asyncHandler(async (req, res, next) => {
+    const product = await Product.findByIdAndDelete(req.params.id);
+
+    if (!product) {
+        return next(new AppError('No product found with that ID', 404));
+    }
+
+    res.status(200).json({
+        status: 'success',
+        message: 'Product deleted successfully',
+        data: null
+    });
+});
+
+// im lowk glad i had this pre-written in case of an emergency :wilting_rose:

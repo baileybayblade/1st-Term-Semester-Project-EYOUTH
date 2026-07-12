@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const mongoSanitize = require('express-mongo-sanitize');
 
 const categoryRoutes = require('./routes/categoryRoutes');
+const productRoutes = require('./routes/productRoutes');
 const errorHandler = require('./middleware/errorHandler');
 const AppError = require('./utils/AppError');
 
@@ -15,6 +16,7 @@ app.use(mongoSanitize());
 
 // mount routes
 app.use('/api/categories', categoryRoutes);
+app.use('/api/products', productRoutes);
 
 // catch-all 404 handler
 app.use((req, res, next) => {
