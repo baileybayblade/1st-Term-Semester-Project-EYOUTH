@@ -1,4 +1,4 @@
-const Category = require('../models/Category');
+const Category = require('../models/category.model');
 const asyncHandler = require('../middleware/asyncHandler');
 const AppError = require('../utils/AppError');
 

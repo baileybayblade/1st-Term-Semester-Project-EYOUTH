@@ -1,4 +1,4 @@
-const Product = require('../models/Product');
+const Product = require('../models/product.model');
 
 // @desc    get all products (with advanced filtering, sorting, pagination)
 // @route   GET /api/v1/products
