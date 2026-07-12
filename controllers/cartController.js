@@ -1,6 +1,6 @@
 const Cart = require('../models/Cart');
 const Product = require('../models/product.model');
-const asyncHandler = require('../middleware/asyncHandler');
+const asyncHandler = require('../utils/asyncHandler');
 const AppError = require('../utils/AppError');
 
 // function to recalculate total cart price

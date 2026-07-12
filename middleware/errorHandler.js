@@ -1,25 +1,46 @@
-// central global error handler middleware
-module.exports = (err, req, res, next) => {
-    err.statusCode = err.statusCode || 500;
-    err.status = err.status || 'error';
+const errorHandler = (err, req, res, next) => {
+    let error = { ...err };
+    error.message = err.message;
 
-    // handle Mongoose duplicate key errors
+    // mongoose bad objectId (CastError) 400
+    if (err.name === 'CastError') {
+        error = {
+            statusCode: 400,
+            status: 'fail',
+            message: `Invalid ${err.path}: ${err.value}`
+        };
+    }
+
+    // mongoose dupe key (error code 11000) 409
     if (err.code === 11000) {
-        err.statusCode = 400;
-        err.status = 'fail';
-        err.message = 'Duplicate field value entered.';
+        const value = Object.keys(err.keyValue)[0];
+        error = {
+            statusCode: 409,
+            status: 'fail',
+            message: `Duplicate field value: "${value}". Please use another value!`
+        };
     }
 
-    // handle Mongoose validation errors
+    // mongoose validation error 400
     if (err.name === 'ValidationError') {
-        err.statusCode = 400;
-        err.status = 'fail';
-        err.message = Object.values(err.errors).map(el => el.message).join(', ');
+        const errors = Object.values(err.errors).map(el => el.message);
+        error = {
+            statusCode: 400,
+            status: 'fail',
+            message: `Invalid input data. ${errors.join('. ')}`
+        };
     }
 
-    res.status(err.statusCode).json({
-        status: err.status,
-        message: err.message || 'Internal Server Error',
-        stack: process.env.NODE_ENV === 'development' ? err.stack : undefined
+    // fallback values for "AppError" or unexpected server errors
+    const statusCode = error.statusCode || 500;
+    const status = error.status || 'error';
+    const message = error.message || 'Internal Server Error';
+
+    res.status(statusCode).json({
+        status: status,
+        message: message,
+        data: null
     });
 };
+
+module.exports = errorHandler;

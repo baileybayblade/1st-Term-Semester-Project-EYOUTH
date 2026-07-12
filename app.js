@@ -1,51 +1,38 @@
-// dotenv
-const dotenv = require('dotenv');
-dotenv.config();
-
+require('dotenv').config(); // first line!!!
 const express = require('express');
+const mongoose = require('mongoose');
 const mongoSanitize = require('express-mongo-sanitize');
 
-const connectDB = require('./config/db');
 const categoryRoutes = require('./routes/categoryRoutes');
-const cartRoutes = require('./routes/cartRoutes');
-const productRoutes = require('./routes/productRoutes');
 const errorHandler = require('./middleware/errorHandler');
 const AppError = require('./utils/AppError');
+
 const app = express();
-const PORT = process.env.PORT || 3000;
 
-// express.json
+// security and parsing before routes
 app.use(express.json());
-app.use((req, res, next) => {
-    Object.defineProperty(req, 'query', {
-        value: { ...req.query },
-        writable: true,
-        configurable: true
-    });
-    next();
-});
-
-// mongoSanitize
 app.use(mongoSanitize());
 
-// routes
-app.use('/api/v1/categories', categoryRoutes);
-app.use('/api/v1/cart', cartRoutes);
-app.use('/api/v1/products', productRoutes);
+// mount routes
+app.use('/api/categories', categoryRoutes);
 
-// 404 Handler (catch unhandled routes)
+// catch-all 404 handler
 app.use((req, res, next) => {
     next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
 });
-
+// central error handler middleware
 app.use(errorHandler);
 
-// connectDB before listen
-const startServer = async () => {
-    await connectDB();
-    app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
-    });
-};
+// connect DB before calling app.listen()
+const PORT = process.env.PORT || 3000;
 
-startServer();
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => {
+        console.log('MongoDB Connected Successfully...');
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    })
+    .catch(err => {
+        console.error('Database connection failed:', err);
+    });

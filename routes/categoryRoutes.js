@@ -1,8 +1,8 @@
 const express = require('express');
 const {
-    createCategory,
     getCategories,
-    getCategoryById,
+    getCategory,
+    createCategory,
     updateCategory,
     deleteCategory
 } = require('../controllers/categoryController');
@@ -10,11 +10,11 @@ const {
 const router = express.Router();
 
 router.route('/')
-    .post(createCategory)
-    .get(getCategories);
+    .get(getCategories)
+    .post(createCategory);
 
 router.route('/:id')
-    .get(getCategoryById)
+    .get(getCategory)
     .patch(updateCategory)
     .delete(deleteCategory);
 
