@@ -5,12 +5,12 @@ dotenv.config();
 const express = require('express');
 const mongoSanitize = require('express-mongo-sanitize');
 
-const connectDB = require('./src/config/db');
-const categoryRoutes = require('./src/routes/categoryRoutes');
-const cartRoutes = require('./src/routes/cartRoutes');
-const productRoutes = require('./src/routes/productRoutes');
-const errorHandler = require('./src/middleware/errorHandler');
-const AppError = require('./src/utils/AppError');
+const connectDB = require('./config/db');
+const categoryRoutes = require('./routes/categoryRoutes');
+const cartRoutes = require('./routes/cartRoutes');
+const productRoutes = require('./routes/productRoutes');
+const errorHandler = require('./middleware/errorHandler');
+const AppError = require('./utils/AppError');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
