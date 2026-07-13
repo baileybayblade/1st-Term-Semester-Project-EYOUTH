@@ -1,46 +1,49 @@
 const errorHandler = (err, req, res, next) => {
-    let error = { ...err };
-    error.message = err.message;
+    if (err.isOperational) {
+        return res.status(err.statusCode).json({
+            status: err.status,
+            message: err.message,
+            data: null
+        });
+    }
 
     // mongoose bad objectId (CastError) 400
     if (err.name === 'CastError') {
-        error = {
-            statusCode: 400,
+        return res.status(400).json({
             status: 'fail',
-            message: `Invalid ${err.path}: ${err.value}`
-        };
+            message: `Invalid ${err.path}: ${err.value}`,
+            data: null
+        });
     }
 
     // mongoose dupe key (error code 11000) 409
     if (err.code === 11000) {
         const value = Object.keys(err.keyValue)[0];
-        error = {
-            statusCode: 409,
+        return res.status(409).json ({
             status: 'fail',
-            message: `Duplicate field value: "${value}". Please use another value!`
-        };
+            message: `Conflict: The value for field "${value}" already exists.`,
+            data: null
+        });
     }
 
     // mongoose validation error 400
     if (err.name === 'ValidationError') {
         const errors = Object.values(err.errors).map(el => el.message);
-        error = {
-            statusCode: 400,
+        return res.status(400).json({
             status: 'fail',
-            message: `Invalid input data. ${errors.join('. ')}`
-        };
+            message: `Bad Request. Validation failed: ${errors.join('. ')}`,
+            data: null
+        });
     }
 
-    // fallback values for "AppError" or unexpected server errors
-    const statusCode = error.statusCode || 500;
-    const status = error.status || 'error';
-    const message = error.message || 'Internal Server Error';
+    // any other error; log it for your terminal, but not for the user!
+    console.error('UNEXPECTED ERROR:', err); 
 
-    res.status(statusCode).json({
-        status: status,
-        message: message,
-        data: null
-    });
-};
+        return res.status(500).json({
+            status: 'error',
+            message: 'Something went wrong on our end. Please try again later.',
+            data: null
+        });
+    };
 
 module.exports = errorHandler;
