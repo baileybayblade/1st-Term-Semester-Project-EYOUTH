@@ -1,4 +1,4 @@
-const Cart = require('../models/Cart');
+const Cart = require('../models/cart.model');
 const Product = require('../models/product.model');
 const asyncHandler = require('../utils/asyncHandler');
 const AppError = require('../utils/AppError');
