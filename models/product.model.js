@@ -4,11 +4,13 @@ const productSchema = new mongoose.Schema(
     {
         name: {
             type: String,
-            required: [true, 'Product name is required']
+            required: [true, 'Product name is required'],
+            trim: true
         },
         description: {
             type: String,
-            required: [true, 'Product description is required']
+            required: [true, 'Product description is required'],
+            trim: true
         },
         price: {
             type: Number,
@@ -28,7 +30,7 @@ const productSchema = new mongoose.Schema(
         },
         images: {
             type: [String],
-            required: [true, 'At least one product image is required']
+            default: []
         },
         inStock: {
             type: Boolean,
@@ -39,5 +41,19 @@ const productSchema = new mongoose.Schema(
         timestamps: true
     }
 );
+
+productSchema.pre('save', function (next) {
+    this.inStock = this.stock > 0;
+    next();
+});
+
+productSchema.pre('findOneAndUpdate', function (next) {
+    const update = this.getUpdate();
+    if (update.stock !== undefined) {
+        update.inStock = update.stock > 0;
+    }
+    
+    next();
+});
 
 module.exports = mongoose.model('Product', productSchema);
