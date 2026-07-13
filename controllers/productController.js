@@ -12,9 +12,13 @@ exports.getProducts = asyncHandler(async (req, res, next) => {
         queryObj.category = req.query.category;
     }
 
-    // filter by stock status (convert string "true"/"false" to actual boolean)
+    // filtering by database-level stock field
     if (req.query.inStock) {
-        queryObj.inStock = req.query.inStock === 'true';
+        if (req.query.inStock === 'true') {
+            queryObj.stock = { $gt: 0};
+        } else if (req.query.inStock === 'false') {
+            queryObj.stock = 0;
+        }
     }
 
     // filter by price range (min/max or both)
@@ -115,5 +119,3 @@ exports.deleteProduct = asyncHandler(async (req, res, next) => {
         data: null
     });
 });
-
-// im lowk glad i had this pre-written in case of an emergency :wilting_rose:

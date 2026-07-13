@@ -31,29 +31,17 @@ const productSchema = new mongoose.Schema(
         images: {
             type: [String],
             default: []
-        },
-        inStock: {
-            type: Boolean,
-            default: true
         }
     },
     {
-        timestamps: true
+        timestamps: true,
+        toJSON: {visuals: true},
+        toObject: {visuals: true}
     }
 );
 
-productSchema.pre('save', function (next) {
-    this.inStock = this.stock > 0;
-    next();
-});
-
-productSchema.pre('findOneAndUpdate', function (next) {
-    const update = this.getUpdate();
-    if (update.stock !== undefined) {
-        update.inStock = update.stock > 0;
-    }
-    
-    next();
+productSchema.virtual('inStock').get(function() {
+    return this.stock > 0;
 });
 
 module.exports = mongoose.model('Product', productSchema);
