@@ -15,6 +15,17 @@ const app = express();
 
 // security and parsing before routes
 app.use(express.json());
+
+app.use((req, res, next) => {
+    Object.defineProperty(req, 'query', {
+        value: req.query,
+        writable: true,
+        configurable: true,
+        enumerable: true
+    });
+    next();
+}); // this chunk of code purely exists bc mongo-sanitize messes up postman and throws a 500 error without it. 
+
 app.use(mongoSanitize());
 
 // mount routes
