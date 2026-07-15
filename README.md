@@ -127,8 +127,8 @@ semester-project/
 │  ├─ category.model.js/
 │  ├─ order.model.js/
 │  ├─ product.model.js/
-├─ postman file/
-│  ├─ Semester Project API.postman_collection.json/
+├─ postman/
+│  ├─ ecommerce-api.postman_collection.json/
 ├─ routes/
 │  ├─ cart.js/
 │  ├─ category.js/
