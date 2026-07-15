@@ -1,0 +1,1351 @@
+{
+  "info": {
+    "_postman_id": "56496fea-7507-4774-996e-f3d654ea6764",
+    "name": "Semester Project API",
+    "description": "## **IMPORTANT!!!!!!!!**\n\nBefore running ANY requests, please make sure you've imported the accompanying environment files and **select E-Commerce API Dev** from the environment dropdown menu in the top-right corner.\n\nIf you don't enable this environment, stuff like `{{baseUrl}}` WILL NOT WORK and will BREAK!!! Please enable **E-Commerce API Dev** before proceeding!!!",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55894389",
+    "_collection_link": "https://go.postman.co/collection/55894389-56496fea-7507-4774-996e-f3d654ea6764?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get all categories",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "_Note: This request uses_ `_{{baseUrl}}_` _from the environment variables. Ensure the environment is active._"
+          },
+          "response": []
+        },
+        {
+          "name": "Get one category",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": \"6a4a0604acac58dad8342371\",\r\n  \"quantity\": 2\r\n}"
+            },
+            "url": {
+              "raw": "{{url}}/categories/{{categoryId}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categories",
+                "{{categoryId}}"
+              ]
+            },
+            "description": "_Note: This request uses_ `_{{baseUrl}}_` _and_ `_{{categoryId}}_` _from the environment variables. Ensure the environment is active._"
+          },
+          "response": []
+        },
+        {
+          "name": "Create a category",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Electronics\",\r\n  \"description\": \"Tech stuff\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "_Note: This request uses_ `_{{baseUrl}}_` _from the environment variables. Ensure the environment is active._"
+          },
+          "response": []
+        },
+        {
+          "name": "Update category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Updated Electronics Name\"\r\n}"
+            },
+            "url": {
+              "raw": "{{url}}/categories/{{categoryId}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categories",
+                "{{categoryId}}"
+              ]
+            },
+            "description": "_Note: This request uses_ `_{{baseUrl}}_` _and_ `_{{categoryId}}_` _from the environment variables. Ensure the environment is active._"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": \"6a4a0604acac58dad8342371\",\r\n  \"quantity\": 2\r\n}"
+            },
+            "url": {
+              "raw": "{{url}}/categories/{{categoryId}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categories",
+                "{{categoryId}}"
+              ]
+            },
+            "description": "_Note: This request uses_ `_{{baseUrl}}_` _and_ `_{{categoryId}}_` _from the environment variables. Ensure the environment is active._"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get all products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/products",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
+            "description": "_Note: This request uses_ `_{{baseUrl}}_` _from the environment variables. Ensure the environment is active._"
+          },
+          "response": [
+            {
+              "name": "Get all products",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/products",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "products"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1865"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"749-Bw/+I76zm7KUHlqR/y0xDsCCEmU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:21:24 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Products retrieved successfully\",\n    \"data\": [\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c57f\",\n            \"name\": \"Gaming Keyboard\",\n            \"description\": \"RGB keys and rainbow lighting. Don't all gamers buy this?\",\n            \"price\": 799,\n            \"stock\": 15,\n            \"category\": \"6a564e7a72a3bf75c584c57c\",\n            \"images\": [\n                \"keyboard1.jpg\",\n                \"keyboard2.jpg\"\n            ],\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.841Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.841Z\"\n        },\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c580\",\n            \"name\": \"Wireless Headphones\",\n            \"description\": \"Noise-canceling over-ear headphones\",\n            \"price\": 199,\n            \"stock\": 30,\n            \"category\": \"6a564e7a72a3bf75c584c57c\",\n            \"images\": [\n                \"headphones.jpg\"\n            ],\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n        },\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c581\",\n            \"name\": \"The Three Musketeers\",\n            \"description\": \"A timeless classic written by Alexandre Dumas\",\n            \"price\": 45,\n            \"stock\": 100,\n            \"category\": \"6a564e7a72a3bf75c584c57d\",\n            \"images\": [\n                \"book_musketeer.jpg\"\n            ],\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n        },\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c582\",\n            \"name\": \"Count of Monte Cristo\",\n            \"description\": \"Yes, I like glazing Alexandre Dumas\",\n            \"price\": 15,\n            \"stock\": 0,\n            \"category\": \"6a564e7a72a3bf75c584c57d\",\n            \"images\": [\n                \"book_cristo.jpg\"\n            ],\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n        },\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c583\",\n            \"name\": \"Fancy Black Suit\",\n            \"description\": \"In case you FANCY cosplaying a butler... Get it?\",\n            \"price\": 85,\n            \"stock\": 25,\n            \"category\": \"6a564e7a72a3bf75c584c57e\",\n            \"images\": [\n                \"suit.jpg\"\n            ],\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n        },\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c584\",\n            \"name\": \"Running Shoes\",\n            \"description\": \"Lightweight breathable athletic sneakers\",\n            \"price\": 120,\n            \"stock\": 40,\n            \"category\": \"6a564e7a72a3bf75c584c57e\",\n            \"images\": [\n                \"shoes.jpg\"\n            ],\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get single product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/products/{{productId}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            },
+            "description": "_Note: This request uses_ `_{{baseUrl}}_` _and_ `_{{productId}}_` _from the environment variables. Ensure the environment is active._\n\nTo avoid repitition, the same applies to the requests below."
+          },
+          "response": [
+            {
+              "name": "Get single product",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/products/{{productId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "{{productId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "449"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c1-4u1mXXKqRud/MRTIytX9t2mxaDc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:31:50 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Product retrieved successfully\",\n    \"data\": {\n        \"_id\": \"6a564e7a72a3bf75c584c581\",\n        \"name\": \"The Three Musketeers\",\n        \"description\": \"A timeless classic written by Alexandre Dumas\",\n        \"price\": 45,\n        \"stock\": 99,\n        \"category\": {\n            \"_id\": \"6a564e7a72a3bf75c584c57d\",\n            \"name\": \"Books\",\n            \"description\": \"Fiction and educational literature\"\n        },\n        \"images\": [\n            \"book_musketeer.jpg\"\n        ],\n        \"__v\": 0,\n        \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n        \"updatedAt\": \"2026-07-15T08:25:12.143Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Test sorting query filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/products?sort=-price",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "-price"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Test sorting query filter",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/products?sort=-price",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "sort",
+                      "value": "-price"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1845"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"735-ji2x4vF+3kFq5+775iC9NJHkVVw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:46:10 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"results\": 6,\n    \"data\": {\n        \"products\": [\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c57f\",\n                \"name\": \"Gaming Keyboard\",\n                \"description\": \"RGB keys and rainbow lighting. Don't all gamers buy this?\",\n                \"price\": 799,\n                \"stock\": 15,\n                \"category\": \"6a564e7a72a3bf75c584c57c\",\n                \"images\": [\n                    \"keyboard1.jpg\",\n                    \"keyboard2.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.841Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.841Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c580\",\n                \"name\": \"Wireless Headphones\",\n                \"description\": \"Noise-canceling over-ear headphones\",\n                \"price\": 199,\n                \"stock\": 30,\n                \"category\": \"6a564e7a72a3bf75c584c57c\",\n                \"images\": [\n                    \"headphones.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c584\",\n                \"name\": \"Running Shoes\",\n                \"description\": \"Lightweight breathable athletic sneakers\",\n                \"price\": 120,\n                \"stock\": 40,\n                \"category\": \"6a564e7a72a3bf75c584c57e\",\n                \"images\": [\n                    \"shoes.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c583\",\n                \"name\": \"Fancy Black Suit\",\n                \"description\": \"In case you FANCY cosplaying a butler... Get it?\",\n                \"price\": 85,\n                \"stock\": 25,\n                \"category\": \"6a564e7a72a3bf75c584c57e\",\n                \"images\": [\n                    \"suit.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c581\",\n                \"name\": \"The Three Musketeers\",\n                \"description\": \"A timeless classic written by Alexandre Dumas\",\n                \"price\": 45,\n                \"stock\": 99,\n                \"category\": \"6a564e7a72a3bf75c584c57d\",\n                \"images\": [\n                    \"book_musketeer.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-15T08:25:12.143Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c582\",\n                \"name\": \"Count of Monte Cristo\",\n                \"description\": \"Yes, I like glazing Alexandre Dumas\",\n                \"price\": 15,\n                \"stock\": 0,\n                \"category\": \"6a564e7a72a3bf75c584c57d\",\n                \"images\": [\n                    \"book_cristo.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            }\n        ]\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Test pagination query filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/products?page=1&limit=2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Test pagination query filter",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/products?page=1&limit=2",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1845"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"735-+TtvOdavw0lHidJvov9vl+JGLqg\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:47:05 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"results\": 6,\n    \"data\": {\n        \"products\": [\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c580\",\n                \"name\": \"Wireless Headphones\",\n                \"description\": \"Noise-canceling over-ear headphones\",\n                \"price\": 199,\n                \"stock\": 30,\n                \"category\": \"6a564e7a72a3bf75c584c57c\",\n                \"images\": [\n                    \"headphones.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c581\",\n                \"name\": \"The Three Musketeers\",\n                \"description\": \"A timeless classic written by Alexandre Dumas\",\n                \"price\": 45,\n                \"stock\": 99,\n                \"category\": \"6a564e7a72a3bf75c584c57d\",\n                \"images\": [\n                    \"book_musketeer.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-15T08:25:12.143Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c582\",\n                \"name\": \"Count of Monte Cristo\",\n                \"description\": \"Yes, I like glazing Alexandre Dumas\",\n                \"price\": 15,\n                \"stock\": 0,\n                \"category\": \"6a564e7a72a3bf75c584c57d\",\n                \"images\": [\n                    \"book_cristo.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c583\",\n                \"name\": \"Fancy Black Suit\",\n                \"description\": \"In case you FANCY cosplaying a butler... Get it?\",\n                \"price\": 85,\n                \"stock\": 25,\n                \"category\": \"6a564e7a72a3bf75c584c57e\",\n                \"images\": [\n                    \"suit.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c584\",\n                \"name\": \"Running Shoes\",\n                \"description\": \"Lightweight breathable athletic sneakers\",\n                \"price\": 120,\n                \"stock\": 40,\n                \"category\": \"6a564e7a72a3bf75c584c57e\",\n                \"images\": [\n                    \"shoes.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c57f\",\n                \"name\": \"Gaming Keyboard\",\n                \"description\": \"RGB keys and rainbow lighting. Don't all gamers buy this?\",\n                \"price\": 799,\n                \"stock\": 15,\n                \"category\": \"6a564e7a72a3bf75c584c57c\",\n                \"images\": [\n                    \"keyboard1.jpg\",\n                    \"keyboard2.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.841Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.841Z\"\n            }\n        ]\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Filter products by category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/products?category={{categoryId}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "{{categoryId}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Filter products by category",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/products?category={{categoryId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "{{categoryId}}"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "669"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"29d-VGqIQbjhmuVZx4f/ovmzHuK+/xA\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:47:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"results\": 2,\n    \"data\": {\n        \"products\": [\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c580\",\n                \"name\": \"Wireless Headphones\",\n                \"description\": \"Noise-canceling over-ear headphones\",\n                \"price\": 199,\n                \"stock\": 30,\n                \"category\": \"6a564e7a72a3bf75c584c57c\",\n                \"images\": [\n                    \"headphones.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.842Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.842Z\"\n            },\n            {\n                \"_id\": \"6a564e7a72a3bf75c584c57f\",\n                \"name\": \"Gaming Keyboard\",\n                \"description\": \"RGB keys and rainbow lighting. Don't all gamers buy this?\",\n                \"price\": 799,\n                \"stock\": 15,\n                \"category\": \"6a564e7a72a3bf75c584c57c\",\n                \"images\": [\n                    \"keyboard1.jpg\",\n                    \"keyboard2.jpg\"\n                ],\n                \"__v\": 0,\n                \"createdAt\": \"2026-07-14T14:58:02.841Z\",\n                \"updatedAt\": \"2026-07-14T14:58:02.841Z\"\n            }\n        ]\n    }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Retrieve active cart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/cart",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Retrieve active cart",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/cart",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "cart"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "358"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"166-RxIusMkOU8+UzDU/+zIrmZmmhiE\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:23:38 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Cart retrieved successfully\",\n    \"data\": {\n        \"_id\": \"6a4a06411681cba67e9a1c42\",\n        \"items\": [\n            {\n                \"product\": {\n                    \"_id\": \"6a564e7a72a3bf75c584c581\",\n                    \"name\": \"The Three Musketeers\",\n                    \"price\": 45,\n                    \"images\": [\n                        \"book_musketeer.jpg\"\n                    ]\n                },\n                \"quantity\": 1,\n                \"price\": 45\n            }\n        ],\n        \"totalPrice\": 45,\n        \"createdAt\": \"2026-07-05T07:22:41.269Z\",\n        \"updatedAt\": \"2026-07-15T08:23:29.270Z\",\n        \"__v\": 2\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add new product to cart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": \"6a564e7a72a3bf75c584c581\",\r\n  \"quantity\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/cart",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Add new product to cart",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"productId\": \"6a564e7a72a3bf75c584c581\",\r\n  \"quantity\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/cart",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "cart"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "281"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"119-fStr977QG6FifU6o11dyZivYFbQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:23:29 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Item added to cart successfully\",\n    \"data\": {\n        \"_id\": \"6a4a06411681cba67e9a1c42\",\n        \"items\": [\n            {\n                \"product\": \"6a564e7a72a3bf75c584c581\",\n                \"quantity\": 1,\n                \"price\": 45\n            }\n        ],\n        \"totalPrice\": 45,\n        \"createdAt\": \"2026-07-05T07:22:41.269Z\",\n        \"updatedAt\": \"2026-07-15T08:23:29.270Z\",\n        \"__v\": 2\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update item quantity in body",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productId\": \"6a564e7a72a3bf75c584c581\",\r\n    \"quantity\": 3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/cart",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update item quantity in body",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"productId\": \"6a564e7a72a3bf75c584c581\",\r\n    \"quantity\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/cart",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "cart"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "276"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"114-uf6owvi5RFSL0lOZ3grfAF99su4\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:34:30 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Cart updated successfully\",\n    \"data\": {\n        \"_id\": \"6a4a06411681cba67e9a1c42\",\n        \"items\": [\n            {\n                \"product\": \"6a564e7a72a3bf75c584c581\",\n                \"quantity\": 3,\n                \"price\": 45\n            }\n        ],\n        \"totalPrice\": 135,\n        \"createdAt\": \"2026-07-05T07:22:41.269Z\",\n        \"updatedAt\": \"2026-07-15T12:34:30.774Z\",\n        \"__v\": 4\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Clear cart completely",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/cart",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Clear cart completely",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/cart",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "cart"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "210"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"d2-u5fltNdWW2XD2gy8+2WskIg9tM0\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:20:58 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Cart cleared completely\",\n    \"data\": {\n        \"_id\": \"6a4a06411681cba67e9a1c42\",\n        \"items\": [],\n        \"totalPrice\": 0,\n        \"createdAt\": \"2026-07-05T07:22:41.269Z\",\n        \"updatedAt\": \"2026-07-15T08:20:58.898Z\",\n        \"__v\": 1\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Clear one item from cart",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/cart/:itemId",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cart",
+                ":itemId"
+              ],
+              "variable": [
+                {
+                  "key": "itemId",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Clear one item from cart",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/cart/item/{{productId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "cart",
+                    "item",
+                    "{{productId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "209"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"d1-nw4NJbH/eTMC4yldl7Fnvf+LHms\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:35:04 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Item removed from cart\",\n    \"data\": {\n        \"_id\": \"6a4a06411681cba67e9a1c42\",\n        \"items\": [],\n        \"totalPrice\": 0,\n        \"createdAt\": \"2026-07-05T07:22:41.269Z\",\n        \"updatedAt\": \"2026-07-15T12:35:04.798Z\",\n        \"__v\": 5\n    }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get order history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/orders",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get order history",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/orders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "449"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c1-B/l+u2/sknOspsb41v3uYk/VN1Y\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:48:24 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Orders retrieved successfully\",\n    \"data\": [\n        {\n            \"shippingAddress\": {\n                \"street\": \"123 Nile Street\",\n                \"city\": \"Cairo\",\n                \"country\": \"Egypt\"\n            },\n            \"_id\": \"6a5743e8dc0a570e9fcf8240\",\n            \"orderNumber\": \"ORD-1784103912118-5504\",\n            \"items\": [\n                {\n                    \"product\": \"6a564e7a72a3bf75c584c581\",\n                    \"name\": \"The Three Musketeers\",\n                    \"price\": 45,\n                    \"quantity\": 1\n                }\n            ],\n            \"totalPrice\": 45,\n            \"status\": \"pending\",\n            \"createdAt\": \"2026-07-15T08:25:12.124Z\",\n            \"updatedAt\": \"2026-07-15T08:25:12.124Z\",\n            \"__v\": 0\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"shippingAddress\": {\r\n    \"street\": \"123 Nile Street\",\r\n    \"city\": \"Cairo\",\r\n    \"country\": \"Egypt\"\r\n  },\r\n  \"paymentMethod\": \"CASH\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/orders",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create order",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"shippingAddress\": {\r\n    \"street\": \"123 Nile Street\",\r\n    \"city\": \"Cairo\",\r\n    \"country\": \"Egypt\"\r\n  },\r\n  \"paymentMethod\": \"CASH\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/orders",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "443"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1bb-7LLfr4+ktouF2+tjv/jpJzd2Hsw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:25:12 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Order placed successfully\",\n    \"data\": {\n        \"orderNumber\": \"ORD-1784103912118-5504\",\n        \"items\": [\n            {\n                \"product\": \"6a564e7a72a3bf75c584c581\",\n                \"name\": \"The Three Musketeers\",\n                \"price\": 45,\n                \"quantity\": 1\n            }\n        ],\n        \"totalPrice\": 45,\n        \"status\": \"pending\",\n        \"shippingAddress\": {\n            \"street\": \"123 Nile Street\",\n            \"city\": \"Cairo\",\n            \"country\": \"Egypt\"\n        },\n        \"_id\": \"6a5743e8dc0a570e9fcf8240\",\n        \"createdAt\": \"2026-07-15T08:25:12.124Z\",\n        \"updatedAt\": \"2026-07-15T08:25:12.124Z\",\n        \"__v\": 0\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get order by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/orders/{{orderId}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get order by ID",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/orders/{{orderId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "446"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1be-ssAvObBJSClrRQ+LRqCLukOSZm8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 08:48:35 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Order retrieved successfully\",\n    \"data\": {\n        \"shippingAddress\": {\n            \"street\": \"123 Nile Street\",\n            \"city\": \"Cairo\",\n            \"country\": \"Egypt\"\n        },\n        \"_id\": \"6a5743e8dc0a570e9fcf8240\",\n        \"orderNumber\": \"ORD-1784103912118-5504\",\n        \"items\": [\n            {\n                \"product\": \"6a564e7a72a3bf75c584c581\",\n                \"name\": \"The Three Musketeers\",\n                \"price\": 45,\n                \"quantity\": 1\n            }\n        ],\n        \"totalPrice\": 45,\n        \"status\": \"pending\",\n        \"createdAt\": \"2026-07-15T08:25:12.124Z\",\n        \"updatedAt\": \"2026-07-15T08:25:12.124Z\",\n        \"__v\": 0\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update order status to completed/shipped",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"shipped\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/orders/{{orderId}}/status",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update order status to completed/shipped",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"shipped\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/orders/{{orderId}}/status",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "{{orderId}}",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "451"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c3-QGccVHFpposa8nyBMrZr4j0u4YI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:07:09 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Order status updated successfully\",\n    \"data\": {\n        \"shippingAddress\": {\n            \"street\": \"123 Nile Street\",\n            \"city\": \"Cairo\",\n            \"country\": \"Egypt\"\n        },\n        \"_id\": \"6a5743e8dc0a570e9fcf8240\",\n        \"orderNumber\": \"ORD-1784103912118-5504\",\n        \"items\": [\n            {\n                \"product\": \"6a564e7a72a3bf75c584c581\",\n                \"name\": \"The Three Musketeers\",\n                \"price\": 45,\n                \"quantity\": 1\n            }\n        ],\n        \"totalPrice\": 45,\n        \"status\": \"shipped\",\n        \"createdAt\": \"2026-07-15T08:25:12.124Z\",\n        \"updatedAt\": \"2026-07-15T12:07:09.471Z\",\n        \"__v\": 0\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel/remove an unfulfilled order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/orders/{{orderId}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Cancel/remove an unfulfilled order",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url}}/orders/{{orderId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "468"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1d4-vcePATcIYqWY/6KpcpTxA83WxIA\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:13:41 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Order cancelled successfully and stock returned.\",\n    \"data\": {\n        \"shippingAddress\": {\n            \"street\": \"123 Nile Street\",\n            \"city\": \"Cairo\",\n            \"country\": \"Egypt\"\n        },\n        \"_id\": \"6a5743e8dc0a570e9fcf8240\",\n        \"orderNumber\": \"ORD-1784103912118-5504\",\n        \"items\": [\n            {\n                \"product\": \"6a564e7a72a3bf75c584c581\",\n                \"name\": \"The Three Musketeers\",\n                \"price\": 45,\n                \"quantity\": 1\n            }\n        ],\n        \"totalPrice\": 45,\n        \"status\": \"cancelled\",\n        \"createdAt\": \"2026-07-15T08:25:12.124Z\",\n        \"updatedAt\": \"2026-07-15T12:13:41.177Z\",\n        \"__v\": 0\n    }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
