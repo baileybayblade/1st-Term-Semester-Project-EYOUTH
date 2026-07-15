@@ -1,6 +1,6 @@
 Hello, World!
 
-Here's my github: https://github.com/baileybayblade/1st-Term-Semester-Project-EYOUTH
+Here's my github: https://github.com/baileybayblade/1st-Term-Semester-Project-EYOUTH/tree/master
 
 Lets start off nice and strong. Just a simple and expected name:
 ### Backend E-Commerce API Semester Term1st
