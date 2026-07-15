@@ -15,6 +15,10 @@ router.route('/')
     .patch(updateCartItem)
     .delete(clearCart);
 
+router.route('/:itemId')
+    .put(updateCartItem)
+    .delete(removeCartItem);
+
 router.route('/item/:productId')
     .delete(removeCartItem);
 
