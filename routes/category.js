@@ -1,6 +1,5 @@
 const express = require('express');
 const { body, validationResult } = require('express-validator');
-const { createCategory, getAllCategories }
 const {
     getCategories,
     getCategory,
@@ -32,16 +31,12 @@ const validateCategory = [
 ];
 
 router.route('/')
-    .get(getAllCategories)
-    .post(validateCategory, createCategory);
-
-router.route('/')
     .get(getCategories)
-    .post(createCategory); 
+    .post(validateCategory, createCategory); 
 
 router.route('/:id')
     .get(getCategory)
-    .patch(updateCategory)
+    .put(updateCategory)
     .delete(deleteCategory);
 
 module.exports = router;
