@@ -76,38 +76,38 @@ Base URL: http://localhost:5000/api/v1
 #### CATEGORIES:
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| GET | `{{url}}/categories` | Fetch all categories |
-| GET | `{{url}}/categories/{{categoryId}}` | Fetch one category |
-| POST | `{{url}}/categories` | Create a category |
-| PUT | `{{url}}/categories/{{categoryId}}` | Update a category |
-| DELETE | `{{url}}/categories/{{categoryId}}` | Delete a category |
+| GET | `{{baseUrl}}/categories` | Fetch all categories |
+| GET | `{{baseUrl}}/categories/{{categoryId}}` | Fetch one category |
+| POST | `{{baseUrl}}/categories` | Create a category |
+| PUT | `{{baseUrl}}/categories/{{categoryId}}` | Update a category |
+| DELETE | `{{baseUrl}}/categories/{{categoryId}}` | Delete a category |
 
 #### PRODUCTS:
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| GET | `{{url}}/products` | Fetch all products |
-| GET | `{{url}}/products/{{productId}}` | Fetch one product |
-| GET | `{{url}}/products?sort=-price` | Test sorting query filter |
-| GET | `{{url}}/products?page=1&limit=2` | Test pagination query filter |
-| GET | `{{url}}/products?category={{categoryId}}` | Filter products by category |
+| GET | `{{baseUrl}}/products` | Fetch all products |
+| GET | `{{baseUrl}}/products/{{productId}}` | Fetch one product |
+| GET | `{{baseUrl}}/products?sort=-price` | Test sorting query filter |
+| GET | `{{baseUrl}}/products?page=1&limit=2` | Test pagination query filter |
+| GET | `{{baseUrl}}/products?category={{categoryId}}` | Filter products by category |
 
 #### CART:
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| GET | `{{url}}/cart` | Retrieve active cart |
-| POST | `{{url}}/cart` | Add new product to cart |
-| PATCH | `{{url}}/cart` | Update item quantity in body |
-| DELETE | `{{url}}/cart` | Clear cart completely |
-| DELETE | `{{url}}/cart/item/{{productId}}` | Clear one item from cart |
+| GET | `{{baseUrl}}/cart` | Retrieve active cart |
+| POST | `{{baseUrl}}/cart` | Add new product to cart |
+| PATCH | `{{baseUrl}}/cart` | Update item quantity in body |
+| DELETE | `{{baseUrl}}/cart` | Clear cart completely |
+| DELETE | `{{baseUrl}}/cart/item/{{productId}}` | Clear one item from cart |
 
 #### ORDER:
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| GET | `{{url}}/orders` | Fetch all orders |
-| POST | `{{url}}/orders` | Create order |
-| GET | `{{url}}/orders/{{orderId}}` | Get order by ID |
-| PATCH | `{{url}}/orders/{{orderId}}/status` | Update order status to completed/shipped |
-| DELETE | `{{url}}/orders/{{orderId}}` | Cancel/remove an order |
+| GET | `{{baseUrl}}/orders` | Fetch all orders |
+| POST | `{{baseUrl}}/orders` | Create order |
+| GET | `{{baseUrl}}/orders/{{orderId}}` | Get order by ID |
+| PATCH | `{{baseUrl}}/orders/{{orderId}}/status` | Update order status to completed/shipped |
+| DELETE | `{{baseUrl}}/orders/{{orderId}}` | Cancel/remove an order |
 
 ## Project Structure
 ```text
