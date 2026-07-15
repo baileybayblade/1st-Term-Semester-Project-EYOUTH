@@ -1,6 +1,6 @@
 Hello, World!
 
-Here's my github: https://github.com/baileybayblade/1st-Term-Semester-Project-EYOUTH/tree/master
+Here's the link to the project in github: https://github.com/baileybayblade/enjy-eslam-ecommerce-backend-project-eyouth
 
 Lets start off nice and strong. Just a simple and expected name:
 ### Backend E-Commerce API Semester Term1st
