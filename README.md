@@ -63,14 +63,11 @@ Just kidding!
 5. npm run dev
 
 ## Required .env Variables:
-1. `PORT=5000`
-Because it runs on port 5000! Other ports will break the code. This port is respectively utilized in Postman. Do not change it!
-
-2. `NODE_ENV=development`
-This defines the environment where our application is running. Greatly helps in debugging! And... as expected: don't change it.
-
-3. `MONGO_URI=mongodb://127.0.0.1:27017/ecommerce_db`
-This is the MongoDB connection string. Messing it up will break the database. This is very important for all the data!
+| Variable | Description | Example Value |
+| :--- | :--- | :--- |
+| PORT | The variable telling you what port it runs on. Make sure the number is clear else everything will break! | 5000 |
+| NODE_ENV | This defines the environment where our application is running. Greatly helps in debugging! And... as expected: don't change it. | development |
+| MONGO_URI | This is the MongoDB connection string. Messing it up will break the database. This is very important for all the data! | mongodb://127.0.0.1:27017/ecommerce_db |
 
 ## API Endpoints:
 Don't forget to enable the environment provided: "E-Commerce API Dev"
