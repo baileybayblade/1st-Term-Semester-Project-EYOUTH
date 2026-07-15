@@ -3,7 +3,7 @@ const Category = require('../models/category.model');
 const asyncHandler = require('../utils/asyncHandler');
 const AppError = require('../utils/AppError');
 
-// GET /api/products (w/ dynamic filtering)
+// GET /api/products (w/ dynamic filtering & sorting!)
 exports.getProducts = asyncHandler(async (req, res, next) => {
     const queryObj = {};
 
@@ -15,7 +15,7 @@ exports.getProducts = asyncHandler(async (req, res, next) => {
     // filtering by database-level stock field
     if (req.query.inStock) {
         if (req.query.inStock === 'true') {
-            queryObj.stock = { $gt: 0};
+            queryObj.stock = { $gt: 0 };
         } else if (req.query.inStock === 'false') {
             queryObj.stock = 0;
         }
@@ -35,14 +35,22 @@ exports.getProducts = asyncHandler(async (req, res, next) => {
             { description: { $regex: req.query.search, $options: 'i' } }
         ];
     }
+    let query = Product.find(queryObj);
 
-    // execute query
-    const products = await Product.find(queryObj);
+    if (req.query.sort) {
+        const sortBy = req.query.sort.split(',').join(' ');
+        query = query.sort(sortBy);
+    } else {
+        query = query.sort('-createdAt'); // Default sorting
+    }
+    const products = await query;
 
     res.status(200).json({
         status: 'success',
-        message: 'Products retrieved successfully',
-        data: products
+        results: products.length,
+        data: {
+            products
+        }
     });
 });
 
