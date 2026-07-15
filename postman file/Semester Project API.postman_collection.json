@@ -39,7 +39,68 @@
             },
             "description": "_Note: This request uses_ `_{{baseUrl}}_` _from the environment variables. Ensure the environment is active._"
           },
-          "response": []
+          "response": [
+            {
+              "name": "Get all categories",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/categories",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "categories"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "672"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2a0-pbLCWsXw7bUF6/gtqib9hjrp6n4\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:45:58 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Categories retrieved successfully\",\n    \"data\": [\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c57c\",\n            \"name\": \"Electronics\",\n            \"description\": \"Gadgets and devices\",\n            \"slug\": \"electronics\",\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.829Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.829Z\"\n        },\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c57d\",\n            \"name\": \"Books\",\n            \"description\": \"Fiction and educational literature\",\n            \"slug\": \"books\",\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.830Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.830Z\"\n        },\n        {\n            \"_id\": \"6a564e7a72a3bf75c584c57e\",\n            \"name\": \"Apparel\",\n            \"description\": \"Clothing and accessories\",\n            \"slug\": \"apparel\",\n            \"__v\": 0,\n            \"createdAt\": \"2026-07-14T14:58:02.830Z\",\n            \"updatedAt\": \"2026-07-14T14:58:02.830Z\"\n        }\n    ]\n}"
+            }
+          ]
         },
         {
           "name": "Get one category",
@@ -71,7 +132,70 @@
             },
             "description": "_Note: This request uses_ `_{{baseUrl}}_` _and_ `_{{categoryId}}_` _from the environment variables. Ensure the environment is active._"
           },
-          "response": []
+          "response": [
+            {
+              "name": "Get one category",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"productId\": \"6a4a0604acac58dad8342371\",\r\n  \"quantity\": 2\r\n}"
+                },
+                "url": {
+                  "raw": "{{url}}/categories/{{categoryId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    "{{categoryId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "270"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"10e-lVbSYe/Ur0hZDKplXSXddn/kivw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:46:08 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Category retrieved successfully\",\n    \"data\": {\n        \"_id\": \"6a564e7a72a3bf75c584c57c\",\n        \"name\": \"Electronics\",\n        \"description\": \"Gadgets and devices\",\n        \"slug\": \"electronics\",\n        \"__v\": 0,\n        \"createdAt\": \"2026-07-14T14:58:02.829Z\",\n        \"updatedAt\": \"2026-07-14T14:58:02.829Z\"\n    }\n}"
+            }
+          ]
         },
         {
           "name": "Create a category",
@@ -98,7 +222,68 @@
             },
             "description": "_Note: This request uses_ `_{{baseUrl}}_` _from the environment variables. Ensure the environment is active._"
           },
-          "response": []
+          "response": [
+            {
+              "name": "Create a category",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Flora & Fauna\",\r\n  \"description\": \"Planets and nature.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/categories",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "categories"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "249"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"f9-72XxxIfE8+Bwo3Q9As8uo20pD/U\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:46:39 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Category created successfully\",\n    \"data\": {\n        \"name\": \"Flora & Fauna\",\n        \"description\": \"Planets and nature.\",\n        \"_id\": \"6a57812feb8fd5389cd13cd4\",\n        \"createdAt\": \"2026-07-15T12:46:39.684Z\",\n        \"updatedAt\": \"2026-07-15T12:46:39.684Z\",\n        \"__v\": 0\n    }\n}"
+            }
+          ]
         },
         {
           "name": "Update category",
@@ -127,7 +312,70 @@
             },
             "description": "_Note: This request uses_ `_{{baseUrl}}_` _and_ `_{{categoryId}}_` _from the environment variables. Ensure the environment is active._"
           },
-          "response": []
+          "response": [
+            {
+              "name": "Update category",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Updated Electronics Name\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{url}}/categories/{{categoryId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    "{{categoryId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "281"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"119-oZZX9ex4qlV5fTlnp6T8NA+cEfI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:46:47 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Category updated successfully\",\n    \"data\": {\n        \"_id\": \"6a564e7a72a3bf75c584c57c\",\n        \"name\": \"Updated Electronics Name\",\n        \"description\": \"Gadgets and devices\",\n        \"slug\": \"electronics\",\n        \"__v\": 0,\n        \"createdAt\": \"2026-07-14T14:58:02.829Z\",\n        \"updatedAt\": \"2026-07-15T12:46:47.589Z\"\n    }\n}"
+            }
+          ]
         },
         {
           "name": "Delete a category",
@@ -156,7 +404,70 @@
             },
             "description": "_Note: This request uses_ `_{{baseUrl}}_` _and_ `_{{categoryId}}_` _from the environment variables. Ensure the environment is active._"
           },
-          "response": []
+          "response": [
+            {
+              "name": "Delete a category",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"productId\": \"6a4a0604acac58dad8342371\",\r\n  \"quantity\": 2\r\n}"
+                },
+                "url": {
+                  "raw": "{{url}}/categories/{{categoryId}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    "{{categoryId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "74"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4a-wS9TI/X7mH/B3kxERE8AiBHL4Cs\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 15 Jul 2026 12:46:56 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Category deleted successfully\",\n    \"data\": null\n}"
+            }
+          ]
         }
       ]
     },
