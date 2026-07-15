@@ -25,7 +25,12 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
     // validate database existence, check stock, and calculate price purely on server
     for (const cartItem of cart.items) {
         // fetch fresh copy from DB to ensure stock and prices are accurate
-        const dbProduct = await Product.findById(cartItem.product._id || cartItem.product);
+        if (!cartItem.product) {
+            return next(new AppError('One of the products in your cart is no longer available in our store catalog.', 404));
+        }
+        
+        const productId = cartItem.product._id || cartItem.product;
+        const dbProduct = await Product.findById(productId);
         
         if (!dbProduct) {
             return next(new AppError(`Product "${cartItem.name || 'Unknown'}" no longer exists in our catalog.`, 404));
