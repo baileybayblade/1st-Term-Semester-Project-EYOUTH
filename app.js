@@ -29,10 +29,10 @@ app.use((req, res, next) => {
 app.use(mongoSanitize());
 
 // mount routes
-app.use('/api/categories', categoryRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/cart', cartRoutes);
-app.use('/api/orders', orderRoutes);
+app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/cart', cartRoutes);
+app.use('/api/v1/orders', orderRoutes);
 
 // catch-all 404 handler
 app.use((req, res, next) => {
