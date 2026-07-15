@@ -3,11 +3,11 @@ Hello, World!
 Here's my github: https://github.com/baileybayblade/1st-Term-Semester-Project-EYOUTH
 
 Lets start off nice and strong. Just a simple and expected name:
-## Backend E-Commerce API Semester Term1st
+### Backend E-Commerce API Semester Term1st
 Also known as BEAST... but also known as just "E-Commerce API Project"
 
 ## Description:
-It's as you expect! A typical online shopping-esque API. You order what you want, you get what's in your cart, delete whatever you don't like, add whatever tickles your fancy, filter - clear - create, you name it!
+A professional online shopping-esque API that can be used in industries. You order what you want, you get what's in your cart, delete whatever you don't like, add whatever tickles your fancy, filter - clear - create, you name it!
 
 ## Tech Stack:
 - Node.js,
@@ -58,16 +58,92 @@ Just kidding!
 
 1. git clone
 2. npm install (all of the following:) express mongoose dotenv express-mongo-sanitize nodemon express-validator
-3. Find the .env.example file 
-## E-Commerce API Checklist~
-[+] Centralized Error Handling & NoSQL Injection Defense
-[+] Categories CRUD API
-[+] Cart API with Dynamic Stock & Price Calculation
-[+] Professional Git Workflow
+3. Find the .env.example file. Rename it to .env or create a new .env file with the first three lines - feel free to add the rest of the example lines as well!
+4. npm run seed
+5. npm run dev
 
-## API Endpoints Verified~
-`GET /api/v1/categories` - Fetch all categories
-`GET /api/v1/cart` - View populated shopping cart
-`POST /api/v1/cart` - Add/Increment items with stock validation
-`PATCH /api/v1/cart` - Update item quantities
-`DELETE /api/v1/cart` - Flush cart completely
+## Required .env Variables:
+1. `PORT=5000`
+Because it runs on port 5000! Other ports will break the code. This port is respectively utilized in Postman. Do not change it!
+
+2. `NODE_ENV=development`
+This defines the environment where our application is running. Greatly helps in debugging! And... as expected: don't change it.
+
+3. `MONGO_URI=mongodb://127.0.0.1:27017/ecommerce_db`
+This is the MongoDB connection string. Messing it up will break the database. This is very important for all the data!
+
+## API Endpoints:
+Don't forget to enable the environment provided: "E-Commerce API Dev"
+Base URL: http://localhost:5000/api/v1
+
+#### CATEGORIES:
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| GET | `{{url}}/categories` | Fetch all categories |
+| GET | `{{url}}/categories/{{categoryId}}` | Fetch one category |
+| POST | `{{url}}/categories` | Create a category |
+| PUT | `{{url}}/categories/{{categoryId}}` | Update a category |
+| DELETE | `{{url}}/categories/{{categoryId}}` | Delete a category |
+
+#### PRODUCTS:
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| GET | `{{url}}/products` | Fetch all products |
+| GET | `{{url}}/products/{{productId}}` | Fetch one product |
+| GET | `{{url}}/products?sort=-price` | Test sorting query filter |
+| GET | `{{url}}/products?page=1&limit=2` | Test pagination query filter |
+| GET | `{{url}}/products?category={{categoryId}}` | Filter products by category |
+
+#### CART:
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| GET | `{{url}}/cart` | Retrieve active cart |
+| POST | `{{url}}/cart` | Add new product to cart |
+| PATCH | `{{url}}/cart` | Update item quantity in body |
+| DELETE | `{{url}}/cart` | Clear cart completely |
+| DELETE | `{{url}}/cart/item/{{productId}}` | Clear one item from cart |
+
+#### ORDER:
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| GET | `{{url}}/orders` | Fetch all orders |
+| POST | `{{url}}/orders` | Create order |
+| GET | `{{url}}/orders/{{orderId}}` | Get order by ID |
+| PATCH | `{{url}}/orders/{{orderId}}/status` | Update order status to completed/shipped |
+| DELETE | `{{url}}/orders/{{orderId}}` | Cancel/remove an order |
+
+## Project Structure
+semester-project/
+├─ config/
+│  ├─ db.js
+├─ controllers/
+│  ├─ cartController.js/
+│  ├─ categoryController.js/
+│  ├─ ordersController.js/
+│  ├─ productController.js/
+├─ db/
+├─ middleware/
+│  ├─ errorHandler.js/
+├─ models/
+│  ├─ cart.model.js/
+│  ├─ category.model.js/
+│  ├─ order.model.js/
+│  ├─ product.model.js/
+├─ postman file/
+│  ├─ Semester Project API.postman_collection.json/
+├─ routes/
+│  ├─ cart.js/
+│  ├─ category.js/
+│  ├─ orders.js/
+│  ├─ products.js/
+├─ utils/
+│  ├─ AppError.js/
+│  ├─ asyncHandler.js/
+├─ .env.example
+├─ .gitignore
+├─ app.js
+├─ package-lock.json
+├─ package.json
+├─ README.md
+├─ seed.js
+
