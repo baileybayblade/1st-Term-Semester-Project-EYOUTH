@@ -113,6 +113,7 @@ Base URL: http://localhost:5000/api/v1
 | DELETE | `{{url}}/orders/{{orderId}}` | Cancel/remove an order |
 
 ## Project Structure
+```text
 semester-project/
 ├─ config/
 │  ├─ db.js
@@ -146,4 +147,4 @@ semester-project/
 ├─ package.json
 ├─ README.md
 ├─ seed.js
-
+```
