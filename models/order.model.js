@@ -56,7 +56,6 @@ orderSchema.pre('validate', function (next) {
     if (!this.orderNumber) {
         this.orderNumber = 'ORD-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000);
     }
-    next();
 });
 
 module.exports = mongoose.model('Order', orderSchema);
