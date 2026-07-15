@@ -28,7 +28,7 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
         if (!cartItem.product) {
             return next(new AppError('One of the products in your cart is no longer available in our store catalog.', 404));
         }
-        
+
         const productId = cartItem.product._id || cartItem.product;
         const dbProduct = await Product.findById(productId);
         
@@ -109,15 +109,17 @@ exports.getOrder = asyncHandler(async (req, res, next) => {
 
 // 4. PATCH /api/orders/:id/status
 exports.updateOrderStatus = asyncHandler(async (req, res, next) => {
-    const { status } = req.body;
+    const { status } = req.body || {}; 
 
+    // return a clean 400 error instead of crashing if status is missing
     if (!status) {
         return next(new AppError('Please provide a status value to update.', 400));
     }
 
+    // 3. Proceed with updating the order
     const order = await Order.findByIdAndUpdate(
-        req.params.id,
-        { status },
+        req.params.id, 
+        { status }, 
         { new: true, runValidators: true }
     );
 
@@ -128,6 +130,34 @@ exports.updateOrderStatus = asyncHandler(async (req, res, next) => {
     res.status(200).json({
         status: 'success',
         message: 'Order status updated successfully',
+        data: order
+    });
+});
+
+// DELETE /api/v1/orders/:id (Cancel Order)
+exports.cancelOrder = asyncHandler(async (req, res, next) => {
+    const order = await Order.findById(req.params.id);
+
+    if (!order) {
+        return next(new AppError('No order found with that ID', 404));
+    }
+
+    if (order.status === 'DELIVERED' || order.status === 'SHIPPED') {
+        return next(new AppError('Cannot cancel an order that has already been shipped or delivered.', 400));
+    }
+
+    for (const item of order.items) {
+        await Product.findByIdAndUpdate(item.product, {
+            $inc: { stock: item.quantity }
+        });
+    }
+
+    order.status = 'cancelled';
+    await order.save();
+
+    res.status(200).json({
+        status: 'success',
+        message: 'Order cancelled successfully and stock returned.',
         data: order
     });
 });

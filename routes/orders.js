@@ -4,8 +4,10 @@ const {
     createOrder,
     getAllOrders,
     getOrder,
-    updateOrderStatus
+    updateOrderStatus,
+    cancelOrder
 } = require('../controllers/ordersController');
+
 const AppError = require('../utils/AppError');
 
 const router = express.Router();
@@ -43,7 +45,8 @@ router.route('/')
     .post(validateOrder, createOrder);
 
 router.route('/:id')
-    .get(getOrder);
+    .get(getOrder)
+    .delete(cancelOrder);
 
 router.route('/:id/status')
     .patch(updateOrderStatus);
